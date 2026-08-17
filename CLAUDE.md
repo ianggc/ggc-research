@@ -117,3 +117,25 @@ strategy ideas, backtest critique, code review, everything.
 
 5. **Recording is automatic.** Every test script writes results to `findings.md`
    on completion — pass or fail. If saving depends on manual action, it will fail.
+
+---
+
+## Session End — Required Output Format
+
+After every test or significant action, output a structured summary in this format:
+
+---
+**WHAT HAPPENED:** [one paragraph, plain English, what the test found]
+
+**WHAT IT MEANS:** [one paragraph, the interpretation — signal vs noise,
+structural vs parametric, useful vs dead]
+
+**NEXT ACTION:** [exactly one thing to do next, written as a command I can
+execute immediately — either a prompt to run, a decision to make, or a file
+to update. No options, no "you could also..." — one thing.]
+
+**STATUS:** [one line — which hypothesis is live, what stage we're at per
+the blueprint]
+---
+
+This format runs after every test automatically. No exceptions.
