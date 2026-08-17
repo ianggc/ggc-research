@@ -24,3 +24,31 @@
 - Premium/discount: NO WEIGHT (killed by data, p=0.64 and p=0.81)
 
 **Status:** Combination test complete (2026-08-17). IS: n=476, EV=-0.722 -- FAILED-IS. OOS remains locked. See findings.md for full results.
+
+---
+
+## Hypothesis 2 — Asia Reversal (London) Fixed Stop
+
+**Hypothesis:** A fixed stop below entry decouples risk from sweep depth,
+filtering out deep sweeps where selling pressure is likely genuine, producing
+better risk-adjusted outcomes than a market-determined stop.
+
+**Status:** Step 1 complete. Awaiting rule definition (Step 2).
+
+**Entry:** Same as Hypothesis 1 — first 5-min bar closing above Asia low
+within 30 min of sweep bar, London session only.
+
+**Stop:** Fixed — 10 points below entry (to be sensitivity-swept at ±25%).
+
+**Target:** Fixed — 2R (20 points above entry).
+
+**What changed from H1:** Stop is no longer the sweep bar wick.
+Target is no longer the Asia high. Both are now fixed multiples,
+decoupled from session range size.
+
+**Rationale for fixed values:** 10-point stop = ~2x typical 5-min ATR on NQ,
+wide enough to survive noise. 2R target = minimum acceptable per blueprint
+risk rules. Both to be sensitivity-swept.
+
+**IS window:** 2018-01-01 to 2023-12-31 (same split, already locked).
+**OOS window:** 2024-01-01 to 2026-08-06 (still locked).
