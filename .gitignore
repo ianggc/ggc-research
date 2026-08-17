@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Secrets / credentials
+*.pem
+*.key
+*.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+
+# Large data files (kept outside this repo in Downloads/)
+*.parquet
+*.csv
+
+# Logs that live outside this repo
+*.log
+*.err
