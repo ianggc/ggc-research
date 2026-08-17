@@ -24,3 +24,7 @@ desktop.ini
 # Logs that live outside this repo
 *.log
 *.err
+
+# market-week kit — auto-generated and secrets
+.claude/macro_context.json
+.claude/tools/.env
