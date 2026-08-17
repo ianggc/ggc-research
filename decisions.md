@@ -17,10 +17,10 @@
 
 **Target:** Asia session high.
 
-**Filters (data-validated, 2,314 sweeps, 2010-2026):**
+**Filters (data-validated, 1,565 London sweeps, 2010-2026):**
 - Session: London only (00:00-06:00 ET)
 - Fast reclaim: ≤30 min back above Asia low
 - Displacement: present within 30 min of sweep (weak positive, keep at low weight)
 - Premium/discount: NO WEIGHT (killed by data, p=0.64 and p=0.81)
 
-**Status:** Hypothesis confirmed behaviorally. Combination test (IS/OOS with actual entry/stop/target P&L) pending.
+**Status:** Combination test complete (2026-08-17). IS: n=476, EV=-0.722 -- FAILED-IS. OOS remains locked. See findings.md for full results.

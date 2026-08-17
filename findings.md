@@ -35,14 +35,21 @@
 | 2026-08-17 | Asia low sweep reclaim → Asia high, displacement filter only (best single filter) | nq_5m.parquet + nq_30m.parquet | 1,001,093 + 173,759 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=34.5%, EV=-0.614, medRR=-1.000 | 206 | — | FAILED-IS | Genuine signal (+12pp hit rate); n=206 clears 100-trade gate; EV still negative — RR structure broken regardless of hit-rate lift; p-value not computed |
 | 2026-08-17 | Asia low sweep reclaim → Asia high, all three filters: reclaim<=30m + London + displacement | nq_5m.parquet + nq_30m.parquet | 1,001,093 + 173,759 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=34.3%, EV=-0.634, medRR=-1.000 | 201 | — | FAILED-IS | Best full combo; London filter vacuous; adding reclaim to displacement marginally hurts EV (-0.614 → -0.634); OOS gate not passed (EV must be > 0) |
 | 2026-08-17 | Sensitivity: reclaim window 15–45 min on best combo (displacement filter active) | nq_5m.parquet + nq_30m.parquet | 1,001,093 + 173,759 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | EV range: -0.711 (15 min) to -0.626 (25 min); PLATEAU verdict | 198–202 | — | FAILED-IS | PLATEAU but uniformly negative — parameter insensitivity confirms no spike, but is not evidence of edge; robustness criterion is necessary, not sufficient |
+| 2026-08-17 | Asia reversal: Baseline -- no session or time filter | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=21.7%, avgR=-0.599, medR=-1.308, PF=0.89, maxDD=-5725.2pts | 1091 | -- | FAILED-IS | Stop=sweep_low-0.5pts; new mechanic (prev test used sweep_low exactly); IS EV<=0; OOS locked; no session or time constraints |
+| 2026-08-17 | Asia reversal: London sweep only (unconstrained reclaim) | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=18.6%, avgR=-0.650, medR=-1.390, PF=1.07, maxDD=-2229.5pts | 668 | -- | FAILED-IS | Stop=sweep_low-0.5pts; new mechanic (prev test used sweep_low exactly); IS EV<=0; OOS locked |
+| 2026-08-17 | Asia reversal: Fast reclaim <=30 min (any session) | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=21.3%, avgR=-0.606, medR=-1.314, PF=0.93, maxDD=-3860.0pts | 820 | -- | FAILED-IS | Stop=sweep_low-0.5pts; new mechanic (prev test used sweep_low exactly); IS EV<=0; OOS locked |
+| 2026-08-17 | Asia reversal: London + reclaim <=30 min (decisions.md strategy) | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=16.4%, avgR=-0.722, medR=-1.416, PF=0.98, maxDD=-2001.8pts | 476 | -- | FAILED-IS | Stop=sweep_low-0.5pts; new mechanic (prev test used sweep_low exactly); IS EV<=0; OOS locked |
+| 2026-08-17 | Sensitivity: London + reclaim <=22.5min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=17.0%, avgR=-0.683, N=435 | 435 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
+| 2026-08-17 | Sensitivity: London + reclaim <=30.0min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=16.4%, avgR=-0.722, N=476 | 476 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
+| 2026-08-17 | Sensitivity: London + reclaim <=37.5min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=16.5%, avgR=-0.716, N=490 | 490 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
 
 ---
 
 ## OOS Lock Status
 
 OOS window (2024-01-01 to 2026-08-06) has **never been opened**.
-Gate requires: best IS combo n >= 100 AND IS EV > 0 after cost.
-Best IS EV = -0.614 (displacement filter). Gate: FAILED. OOS remains locked.
+Gate requires: n >= 100 AND IS EV > 0 after cost.
+Best IS combo (London + reclaim<=30min): n=476, EV=-0.722. Gate: FAILED. OOS remains locked.
 
 ---
 
