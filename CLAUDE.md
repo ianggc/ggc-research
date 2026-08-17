@@ -43,8 +43,8 @@ file when Obsidian is closed.
 - **Data:** `C:\Users\carme\Downloads\` — nq_5m.parquet, nq_30m.parquet, NQ_OHLCV_1S_2010_2026.parquet
 - **Analysis Python:** eterna venv — `C:\Users\carme\Downloads\eterna-underwriting-brain-main\eterna-underwriting-brain-main\.venv\Scripts\python.exe` (pandas 3.0.3, pyarrow 24.0.0)
 - **Stdlib Python:** `C:\Users\carme\AppData\Local\Python\pythoncore-3.14-64\python.exe`
-- **Findings log:** `C:\Users\carme\findings.md` (append-only results table)
-- **Failed edges:** `C:\Users\carme\failed.md` (append-only failure log)
+- **Findings log:** `findings.md` at repo root (append-only results table — canonical committed copy)
+- **Failed edges:** `C:\Users\carme\failed.md` (append-only failure log; not yet moved into repo)
 - **Scripts:** `C:\Users\carme\asia_low_combo_test.py` and siblings
 - **IS/OOS split:** IS = 2018-2023, OOS = 2024-2026-08-06 (lock OOS until IS passes)
 - **Cost assumption:** 4 pts round-trip (16 ticks, $80/contract)
@@ -94,3 +94,26 @@ strategy ideas, backtest critique, code review, everything.
 - Timeframe focus: 1m/5m LTF for entries, 15m/1H HTF for bias
 - Session focus: NY open and London open
 - Risk model: fixed fractional, 1% per trade max
+
+---
+
+## Backtest Data Integrity Rules
+
+1. **One source of truth.** Every backtest result auto-records into `findings.md`
+   (repo root). Quote stats ONLY by reading `findings.md` — never from memory,
+   prose, or prior chats.
+
+2. **No naked numbers.** Every stat must travel with: methodology, date range,
+   and the data file it ran on (filename + row count as a proxy hash).
+   Two numbers from different data files are NOT comparable.
+
+3. **Provenance footer on every script.** Any Python script that prints a stat
+   must also print: data file, date range, row count, cost assumptions, timestamp.
+   A number without a matching footer is treated as fabricated.
+
+4. **Warnings travel with the number.** Low sample size (< 100), gross vs net
+   of commissions/slippage, selection bias — quote the flag WITH the stat.
+   A profit factor of 4 on 12 trades gross is not a profit factor of 4.
+
+5. **Recording is automatic.** Every test script writes results to `findings.md`
+   on completion — pass or fail. If saving depends on manual action, it will fail.
