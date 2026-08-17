@@ -49,6 +49,27 @@
 | 2026-08-17 | H3: NY open AMD sensitivity 30-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=37.1%, avgR=-0.298, N=1171 | 1171 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
 | 2026-08-17 | H3: NY open AMD sensitivity 45-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=36.7%, avgR=-0.299, N=1219 | 1219 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
 
+## Cross-Hypothesis Patterns
+
+**Pattern identified across H1 and H3:** Both failed IS for the same structural reason —
+variable market-determined stop (sweep bar wick or sweep extreme) + bounded target
+(session high/low or premarket range opposite) = cost cannot be overcome at observed
+hit rates. This is not a signal problem. The behavioral signals are real (93% reclaim
+on H1, 37% hit rate on H3 vs 22% baseline). The capture mechanism is the problem.
+
+**Implication:** Any hypothesis using a market-determined stop against a session-range
+target will likely fail IS unless hit rate exceeds ~45-50% — a threshold not seen in
+either dataset.
+
+**One useful signal from H3:** Shorts (swept premarket high) nearly break-even at PF
+0.97 before cost, avgR -0.219 vs longs at -0.382. Short side of AMD is structurally
+better than long side — consistent with NQ's tendency to fall faster than it rises.
+
+**H2 priority:** Fixed stop + fixed R target directly addresses the structural defect.
+This is not parameter tweaking — it's a different capture mechanism for the same signal.
+
+---
+
 ## OOS Lock Status
 
 OOS window (2024-01-01 to 2026-08-06) has **never been opened**.
