@@ -48,6 +48,17 @@
 | 2026-08-17 | H3: NY open AMD sensitivity 15-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=38.6%, avgR=-0.267, N=1073 | 1073 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
 | 2026-08-17 | H3: NY open AMD sensitivity 30-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=37.1%, avgR=-0.298, N=1171 | 1171 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
 | 2026-08-17 | H3: NY open AMD sensitivity 45-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=36.7%, avgR=-0.299, N=1219 | 1219 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
+| 2026-08-17 | H2: Asia reversal fixed stop=10.0pt / target=20.0pt (baseline) | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=33.2%, avgR=-0.404, medR=-1.400, PF=0.99, maxDD=-1968.0pts | 473 | -- | FAILED-IS | H2: fixed stop=10.0pt / target=20.0pt; BE hit=46.7%; entry=reclaim close; London+reclaim<=30min; IS EV<=0; OOS locked |
+| 2026-08-17 | H2 sensitivity: stop=7.5pt / target=15.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=33.4%, avgR=-0.531, PF=1.00 | 473 | -- | FAILED-IS | H2 sensitivity: stop=7.5pt target=15.0pt BE=51.1% |
+| 2026-08-17 | H2 sensitivity: stop=7.5pt / target=20.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=28.5%, avgR=-0.487, PF=1.07 | 473 | -- | FAILED-IS | H2 sensitivity: stop=7.5pt target=20.0pt BE=41.8% |
+| 2026-08-17 | H2 sensitivity: stop=7.5pt / target=25.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=23.5%, avgR=-0.516, PF=1.02 | 473 | -- | FAILED-IS | H2 sensitivity: stop=7.5pt target=25.0pt BE=35.4% |
+| 2026-08-17 | H2 sensitivity: stop=10.0pt / target=15.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=38.7%, avgR=-0.433, PF=0.95 | 473 | -- | FAILED-IS | H2 sensitivity: stop=10.0pt target=15.0pt BE=56.0% |
+| 2026-08-17 | H2 sensitivity: stop=10.0pt / target=25.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=27.9%, avgR=-0.423, PF=0.97 | 473 | -- | FAILED-IS | H2 sensitivity: stop=10.0pt target=25.0pt BE=40.0% |
+| 2026-08-17 | H2 sensitivity: stop=12.5pt / target=15.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=44.2%, avgR=-0.348, PF=0.95 | 473 | -- | FAILED-IS | H2 sensitivity: stop=12.5pt target=15.0pt BE=60.0% |
+| 2026-08-17 | H2 sensitivity: stop=12.5pt / target=20.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=38.7%, avgR=-0.314, PF=1.01 | 473 | -- | FAILED-IS | H2 sensitivity: stop=12.5pt target=20.0pt BE=50.8% |
+| 2026-08-17 | H2 sensitivity: stop=12.5pt / target=25.0pt | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=33.2%, avgR=-0.324, PF=0.99 | 473 | -- | FAILED-IS | H2 sensitivity: stop=12.5pt target=25.0pt BE=44.0% |
+
+---
 
 ## Cross-Hypothesis Patterns
 

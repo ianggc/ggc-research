@@ -21,3 +21,5 @@ type: log
 ## [2026-08-17] note | H3 hypothesis defined in decisions.md: NY open AMD — premarket range 06:00-09:30 ET, manipulation 09:30-10:00 ET, both directions; awaiting backtest | Pending
 
 ## [2026-08-17] experiment | H3 NY open AMD IS backtest: premarket range sweep+reclaim, both directions, 30-min window (IS 2018-2023, nq_5m_clean, 4pt cost) | FAILED-IS — n=1171, hit=37.1%, avgR=-0.298; shorts better than longs; sensitivity PLATEAU; OOS locked
+
+## [2026-08-17] experiment | H2 Asia reversal fixed stop/target: 3x3 grid stop=[7.5/10/12.5]pt x target=[15/20/25]pt, London+reclaim<=30min (IS 2018-2023, nq_5m_clean, 4pt cost) | FAILED-IS — all 9 combos negative; best avgR=-0.314 (stop=12.5/target=20); hit rate 23-44% never clears break-even; OOS locked

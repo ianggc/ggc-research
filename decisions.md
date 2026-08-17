@@ -33,7 +33,7 @@
 filtering out deep sweeps where selling pressure is likely genuine, producing
 better risk-adjusted outcomes than a market-determined stop.
 
-**Status:** Step 1 complete. Awaiting rule definition (Step 2).
+**Status:** IS complete (2026-08-17). Baseline stop=10.0pt/target=20.0pt: n=473, EV=-0.404 — FAILED-IS. Full grid negative. OOS locked. See findings.md.
 
 **Entry:** Same as Hypothesis 1 — first 5-min bar closing above Asia low
 within 30 min of sweep bar, London session only.

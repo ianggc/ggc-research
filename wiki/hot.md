@@ -13,6 +13,7 @@ _Generated: 2026-08-17_
 
 | Date | Type | What | Outcome |
 |---|---|---|---|
+| 2026-08-17 | experiment | H2 Asia reversal fixed stop/target: 3x3 grid stop=[7.5/10/12 | FAILED-IS — all 9 combos negative; best  |
 | 2026-08-17 | experiment | H3 NY open AMD IS backtest: premarket range sweep+reclaim, b | FAILED-IS — n=1171, hit=37.1%, avgR=-0.2 |
 | 2026-08-17 | note | H3 hypothesis defined in decisions.md: NY open AMD — premark | Pending |
 | 2026-08-17 | note | H2 hypothesis defined in decisions.md: fixed 10pt stop / 2R  | Pending |
@@ -25,12 +26,12 @@ _Generated: 2026-08-17_
 | Experiment | Status |
 |---|---|
 | [[experiments/asia-low-sweep-combo]] | FAILED (IS) |
-| [[experiments/asia-reversal-fixed-stop]] | PENDING |
+| [[experiments/asia-reversal-fixed-stop]] | FAILED (IS) |
 | [[experiments/ny-open-amd]] | FAILED (IS) |
 
 ## Last Experiment Note
 
-_Last experiment (2026-08-17):_ H3 NY open AMD IS backtest: premarket range sweep+reclaim, both directions, 30-m — **FAILED-IS — n=1171, hit=37.1%, avgR=-0.298; shorts better than longs; sensitivity PLATEAU; OOS locked**
+_Last experiment (2026-08-17):_ H2 Asia reversal fixed stop/target: 3x3 grid stop=[7.5/10/12.5]pt x target=[15/2 — **FAILED-IS — all 9 combos negative; best avgR=-0.314 (stop=12.5/target=20); hit rate 23-44% never clears break-even; OOS locked**
 
 ---
 
@@ -38,11 +39,11 @@ _Last experiment (2026-08-17):_ H3 NY open AMD IS backtest: premarket range swee
 
 <!-- PRESERVED BY SCRIPT — edit this block freely -->
 
-- [x] H1 mechanic retired — market-determined stop + Asia high target both FAILED-IS across two tests
-- [x] H3 NY open AMD FAILED-IS — same root cause as H1: market-determined stop (sweep extreme width) too large vs bounded target (premarket range opposite side); shorts slightly less bad (avgR=-0.219, PF=0.97); sensitivity PLATEAU
-- [ ] **Run H2 backtest** — fixed 10pt stop / 2R (20pt) target, London+reclaim<=30min; script: `asia_reversal_fixed_stop.py`; sensitivity sweep (stop ±25%: 7.5pt and 12.5pt; target ±25%: 15pt and 25pt)
-- [ ] Consider H3 variant: filter by minimum premarket range width so RR is feasible before entry; or apply fixed R-stop/target same as H2
-- [ ] Re-test displacement filter under H2 stop structure — genuine signal (L3), couldn't overcome H1 RR deficit
+- [x] H1 mechanic retired — market-determined stop + Asia high target FAILED-IS
+- [x] H2 FAILED-IS — fixed stop/target solved variable-RR but hit rate (23-44%) never clears break-even (35-60%); best avgR=-0.314 across full 3x3 grid
+- [x] H3 NY open AMD FAILED-IS — market-determined stop same structural defect; shorts better (PF=0.97) but still negative
+- [ ] **Next: re-test H2 with displacement filter added** — displacement gave +12pp hit rate in H1 (22->34%); if that lift holds under fixed stop structure, best combo (stop=12.5pt/target=20pt, baseline hit=38.7%) could reach ~50%+ and clear the 50.8% break-even threshold
+- [ ] If displacement+H2 passes IS: consider H3 variant with fixed stop (shorts, filtered by premarket range width)
 - [ ] Investigate Kalshi edge engine experiments — add to wiki when ready
 - [ ] Consider 1-second data for more precise entry/sweep detection once IS edge confirmed
 

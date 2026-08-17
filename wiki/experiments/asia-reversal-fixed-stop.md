@@ -1,7 +1,7 @@
 ---
 type: experiment
 hypothesis: "Fixed stop (10pt below entry) + fixed 2R target decouples RR from Asia range size, producing positive IS expectancy where market-determined stop failed"
-status: PENDING
+status: FAILED-IS
 updated: 2026-08-17
 ---
 
@@ -44,11 +44,33 @@ bounded reward (Asia high). See [[../lessons#L1]].
 
 ## IS Results
 
-_Not yet run._
+| Combo | N | Hit | AvgR | PF | MaxDD | Gate |
+|---|---|---|---|---|---|---|
+| stop=7.5pt / target=15.0pt | 473 | 33.4% | -0.531 | 1.00 | -1906.5pts | FAIL |
+| stop=7.5pt / target=20.0pt | 473 | 28.5% | -0.487 | 1.07 | -1759.0pts | FAIL |
+| stop=7.5pt / target=25.0pt | 473 | 23.5% | -0.516 | 1.02 | -1874.0pts | FAIL |
+| stop=10.0pt / target=15.0pt | 473 | 38.7% | -0.433 | 0.95 | -2080.0pts | FAIL |
+| stop=10.0pt / target=20.0pt | 473 | 33.2% | -0.404 | 0.99 | -1968.0pts | FAIL |
+| stop=10.0pt / target=25.0pt | 473 | 27.9% | -0.423 | 0.97 | -2121.0pts | FAIL |
+| stop=12.5pt / target=15.0pt | 473 | 44.2% | -0.348 | 0.95 | -2090.0pts | FAIL |
+| stop=12.5pt / target=20.0pt | 473 | 38.7% | -0.314 | 1.01 | -1918.5pts | FAIL |
+| stop=12.5pt / target=25.0pt | 473 | 33.2% | -0.324 | 0.99 | -2031.0pts | FAIL |
+
+Best combo: stop=12.5pt/target=20.0pt  avgR=-0.314  N=473  Gate: **FAILED-IS**
 
 ## Sensitivity Results
 
-_Not yet run._
+| Combo | N | Hit | AvgR | PF |
+|---|---|---|---|---|
+| stop=7.5pt / target=15.0pt | 473 | 33.4% | -0.531 | 1.00 |
+| stop=7.5pt / target=20.0pt | 473 | 28.5% | -0.487 | 1.07 |
+| stop=7.5pt / target=25.0pt | 473 | 23.5% | -0.516 | 1.02 |
+| stop=10.0pt / target=15.0pt | 473 | 38.7% | -0.433 | 0.95 |
+| stop=10.0pt / target=20.0pt | 473 | 33.2% | -0.404 | 0.99 |
+| stop=10.0pt / target=25.0pt | 473 | 27.9% | -0.423 | 0.97 |
+| stop=12.5pt / target=15.0pt | 473 | 44.2% | -0.348 | 0.95 |
+| stop=12.5pt / target=20.0pt | 473 | 38.7% | -0.314 | 1.01 |
+| stop=12.5pt / target=25.0pt | 473 | 33.2% | -0.324 | 0.99 |
 
 ## OOS Results
 
@@ -56,7 +78,7 @@ _Not yet run._
 
 ## Verdict
 
-_Pending._
+**NO EDGE (IS).** Full 3x3 sensitivity grid negative after 4pt cost. OOS locked. H2 fixed-stop mechanic did not overcome cost at observed hit rates. See findings.md.
 
 ## Source Files
 
