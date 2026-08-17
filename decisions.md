@@ -52,3 +52,34 @@ risk rules. Both to be sensitivity-swept.
 
 **IS window:** 2018-01-01 to 2023-12-31 (same split, already locked).
 **OOS window:** 2024-01-01 to 2026-08-06 (still locked).
+
+---
+
+## Hypothesis 3 — NY Open AMD (Accumulation, Manipulation, Distribution)
+
+**Hypothesis:** Price accumulates a range during premarket (06:00-09:30 ET),
+manipulates one side of it in the first 30 minutes after NY open (09:30-10:00 ET),
+then distributes toward the opposite extreme.
+
+**Structural reason:** The NY open is the highest-volume transition of the day.
+Algorithms raid obvious premarket highs/lows to harvest stops before the real
+directional move. The manipulation leg is the tell — whoever got stopped out
+funded the distribution leg.
+
+**Entry:** First 5-min bar that closes back inside the premarket range after
+the sweep, within the 09:30-10:00 ET window.
+
+**Stop:** Beyond the sweep extreme + 2 ticks.
+
+**Target:** Opposite side of the premarket range.
+
+**Filters:**
+- Premarket range defined as 06:00-09:30 ET high/low
+- Sweep = price trades outside the range during 09:30-10:00 ET
+- Reclaim = 5-min close back inside the range after the sweep
+- Both sides valid (sweep high → short, sweep low → long)
+
+**Status:** Step 1 complete. Awaiting backtest.
+
+**IS window:** 2018-01-01 to 2023-12-31
+**OOS window:** 2024-01-01 to 2026-08-06 (locked)

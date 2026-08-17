@@ -25,6 +25,7 @@ updated: 2026-08-17
 |---|---|---|---|
 | [[experiments/asia-low-sweep-combo]] | Asia low sweep + reclaim + London + displacement — H1 mechanic | FAILED (IS) | 2026-08-17 |
 | [[experiments/asia-reversal-fixed-stop]] | Asia reversal fixed 10pt stop / 2R target (H2) | PENDING | 2026-08-17 |
+| [[experiments/ny-open-amd]] | NY open AMD — premarket range sweep + reclaim (H3) | FAILED (IS) | 2026-08-17 |
 
 ## Concepts (vocabulary)
 

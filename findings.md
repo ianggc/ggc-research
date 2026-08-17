@@ -42,8 +42,12 @@
 | 2026-08-17 | Sensitivity: London + reclaim <=22.5min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=17.0%, avgR=-0.683, N=435 | 435 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
 | 2026-08-17 | Sensitivity: London + reclaim <=30.0min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=16.4%, avgR=-0.722, N=476 | 476 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
 | 2026-08-17 | Sensitivity: London + reclaim <=37.5min | nq_5m_clean.parquet + nq_30m_clean.parquet | 982,946 + 166,498 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=16.5%, avgR=-0.716, N=490 | 490 | -- | FAILED-IS | PLATEAU=True; dev-25%=5.3%, dev+25%=0.7% |
-
----
+| 2026-08-17 | H3: NY open AMD All trades, 30-min manipulation window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=37.1%, avgR=-0.298, medR=-1.098, PF=0.87, maxDD=-7483.5pts | 1171 | -- | FAILED-IS | Premarket range 06:00-09:30 ET; manipulation 09:30-10:00 ET; stop=sweep_extreme+-0.5pts; IS EV<=0; OOS locked |
+| 2026-08-17 | H3: NY open AMD Long (swept low), 30-min manipulation window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=34.7%, avgR=-0.382, medR=-1.103, PF=0.77, maxDD=-4853.8pts | 571 | -- | FAILED-IS | Premarket range 06:00-09:30 ET; manipulation 09:30-10:00 ET; stop=sweep_extreme+-0.5pts; IS EV<=0; OOS locked |
+| 2026-08-17 | H3: NY open AMD Short (swept high), 30-min manipulation window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=39.5%, avgR=-0.219, medR=-1.097, PF=0.97, maxDD=-2734.2pts | 600 | -- | FAILED-IS | Premarket range 06:00-09:30 ET; manipulation 09:30-10:00 ET; stop=sweep_extreme+-0.5pts; IS EV<=0; OOS locked |
+| 2026-08-17 | H3: NY open AMD sensitivity 15-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=38.6%, avgR=-0.267, N=1073 | 1073 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
+| 2026-08-17 | H3: NY open AMD sensitivity 30-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=37.1%, avgR=-0.298, N=1171 | 1171 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
+| 2026-08-17 | H3: NY open AMD sensitivity 45-min window | nq_5m_clean.parquet | 982,946 | IS 2018-01-01 to 2023-12-31 | 4.0 pts RT (16 ticks) | hit=36.7%, avgR=-0.299, N=1219 | 1219 | -- | FAILED-IS | PLATEAU=True; 15min-dev=10.6%; 45min-dev=0.1% |
 
 ## OOS Lock Status
 

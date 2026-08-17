@@ -13,6 +13,8 @@ _Generated: 2026-08-17_
 
 | Date | Type | What | Outcome |
 |---|---|---|---|
+| 2026-08-17 | experiment | H3 NY open AMD IS backtest: premarket range sweep+reclaim, b | FAILED-IS — n=1171, hit=37.1%, avgR=-0.2 |
+| 2026-08-17 | note | H3 hypothesis defined in decisions.md: NY open AMD — premark | Pending |
 | 2026-08-17 | note | H2 hypothesis defined in decisions.md: fixed 10pt stop / 2R  | Pending |
 | 2026-08-17 | experiment | Asia Reversal H1 mechanic test: decisions.md stop (sweep_low | FAILED-IS — n=476, hit=16.4%, avgR=-0.72 |
 | 2026-08-17 | experiment | Asia low sweep combo test: reclaim<=30m + London session + d | FAILED-IS — best combo (displacement) EV |
@@ -24,10 +26,11 @@ _Generated: 2026-08-17_
 |---|---|
 | [[experiments/asia-low-sweep-combo]] | FAILED (IS) |
 | [[experiments/asia-reversal-fixed-stop]] | PENDING |
+| [[experiments/ny-open-amd]] | FAILED (IS) |
 
 ## Last Experiment Note
 
-_Last experiment (2026-08-17):_ Asia Reversal H1 mechanic test: decisions.md stop (sweep_low-0.5pts) + Asia high — **FAILED-IS — n=476, hit=16.4%, avgR=-0.722, PF=0.98; sensitivity PLATEAU ±5%; OOS locked; H1 mechanic retired**
+_Last experiment (2026-08-17):_ H3 NY open AMD IS backtest: premarket range sweep+reclaim, both directions, 30-m — **FAILED-IS — n=1171, hit=37.1%, avgR=-0.298; shorts better than longs; sensitivity PLATEAU; OOS locked**
 
 ---
 
@@ -36,9 +39,11 @@ _Last experiment (2026-08-17):_ Asia Reversal H1 mechanic test: decisions.md sto
 <!-- PRESERVED BY SCRIPT — edit this block freely -->
 
 - [x] H1 mechanic retired — market-determined stop + Asia high target both FAILED-IS across two tests
-- [ ] **Run H2 backtest** — fixed 10pt stop / 2R (20pt) target, London+reclaim<=30min; script to write: `asia_reversal_fixed_stop.py`; include sensitivity sweep (stop ±25%: 7.5pt and 12.5pt; target ±25%: 15pt and 25pt)
-- [ ] Re-test displacement filter under H2 stop structure — it has genuine hit-rate signal (L3) but couldn't overcome H1's RR deficit
+- [x] H3 NY open AMD FAILED-IS — same root cause as H1: market-determined stop (sweep extreme width) too large vs bounded target (premarket range opposite side); shorts slightly less bad (avgR=-0.219, PF=0.97); sensitivity PLATEAU
+- [ ] **Run H2 backtest** — fixed 10pt stop / 2R (20pt) target, London+reclaim<=30min; script: `asia_reversal_fixed_stop.py`; sensitivity sweep (stop ±25%: 7.5pt and 12.5pt; target ±25%: 15pt and 25pt)
+- [ ] Consider H3 variant: filter by minimum premarket range width so RR is feasible before entry; or apply fixed R-stop/target same as H2
+- [ ] Re-test displacement filter under H2 stop structure — genuine signal (L3), couldn't overcome H1 RR deficit
 - [ ] Investigate Kalshi edge engine experiments — add to wiki when ready
-- [ ] Consider 1-second data (NQ_OHLCV_1S_2010_2026.parquet) for more precise entry/sweep detection once IS edge confirmed
+- [ ] Consider 1-second data for more precise entry/sweep detection once IS edge confirmed
 
 <!-- END PRESERVED BLOCK -->

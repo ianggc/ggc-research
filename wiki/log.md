@@ -17,3 +17,7 @@ type: log
 ## [2026-08-17] experiment | Asia Reversal H1 mechanic test: decisions.md stop (sweep_low-0.5pts) + Asia high target, London+reclaim<=30min (IS 2018-2023, nq_5m_clean, 4pt cost) | FAILED-IS — n=476, hit=16.4%, avgR=-0.722, PF=0.98; sensitivity PLATEAU ±5%; OOS locked; H1 mechanic retired
 
 ## [2026-08-17] note | H2 hypothesis defined in decisions.md: fixed 10pt stop / 2R (20pt) target, London+reclaim<=30min — decouples RR from Asia range size; awaiting backtest | Pending
+
+## [2026-08-17] note | H3 hypothesis defined in decisions.md: NY open AMD — premarket range 06:00-09:30 ET, manipulation 09:30-10:00 ET, both directions; awaiting backtest | Pending
+
+## [2026-08-17] experiment | H3 NY open AMD IS backtest: premarket range sweep+reclaim, both directions, 30-min window (IS 2018-2023, nq_5m_clean, 4pt cost) | FAILED-IS — n=1171, hit=37.1%, avgR=-0.298; shorts better than longs; sensitivity PLATEAU; OOS locked
