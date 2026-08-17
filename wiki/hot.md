@@ -13,6 +13,8 @@ _Generated: 2026-08-17_
 
 | Date | Type | What | Outcome |
 |---|---|---|---|
+| 2026-08-17 | note | H2 hypothesis defined in decisions.md: fixed 10pt stop / 2R  | Pending |
+| 2026-08-17 | experiment | Asia Reversal H1 mechanic test: decisions.md stop (sweep_low | FAILED-IS — n=476, hit=16.4%, avgR=-0.72 |
 | 2026-08-17 | experiment | Asia low sweep combo test: reclaim<=30m + London session + d | FAILED-IS — best combo (displacement) EV |
 | 2026-08-17 | setup | Initialized LLM-maintained wiki for NQ futures trading resea | Complete — skeleton, SCHEMA, CLAUDE.md,  |
 
@@ -21,10 +23,11 @@ _Generated: 2026-08-17_
 | Experiment | Status |
 |---|---|
 | [[experiments/asia-low-sweep-combo]] | FAILED (IS) |
+| [[experiments/asia-reversal-fixed-stop]] | PENDING |
 
 ## Last Experiment Note
 
-_Last experiment (2026-08-17):_ Asia low sweep combo test: reclaim<=30m + London session + displacement vs singl — **FAILED-IS — best combo (displacement) EV=-0.614; all combos negative expectancy; OOS locked**
+_Last experiment (2026-08-17):_ Asia Reversal H1 mechanic test: decisions.md stop (sweep_low-0.5pts) + Asia high — **FAILED-IS — n=476, hit=16.4%, avgR=-0.722, PF=0.98; sensitivity PLATEAU ±5%; OOS locked; H1 mechanic retired**
 
 ---
 
@@ -32,9 +35,10 @@ _Last experiment (2026-08-17):_ Asia low sweep combo test: reclaim<=30m + London
 
 <!-- PRESERVED BY SCRIPT — edit this block freely -->
 
-- [ ] Rethink trade structure: current RR is structurally poor (risk = entry-to-sweep-low can greatly exceed reward = entry-to-Asia-high). Consider fixed-risk entry (e.g., 10-point stop below Asia low) instead of sweep-low stop.
-- [ ] Test alternative target: instead of Asia high, use a fixed R-multiple target (2R, 3R) to decouple reward from Asia range size.
-- [ ] Investigate Kalshi edge engine experiments — add to wiki when ready.
-- [ ] Consider running the 1-second data (NQ_OHLCV_1S_2010_2026.parquet) for more precise entry/sweep detection.
+- [x] H1 mechanic retired — market-determined stop + Asia high target both FAILED-IS across two tests
+- [ ] **Run H2 backtest** — fixed 10pt stop / 2R (20pt) target, London+reclaim<=30min; script to write: `asia_reversal_fixed_stop.py`; include sensitivity sweep (stop ±25%: 7.5pt and 12.5pt; target ±25%: 15pt and 25pt)
+- [ ] Re-test displacement filter under H2 stop structure — it has genuine hit-rate signal (L3) but couldn't overcome H1's RR deficit
+- [ ] Investigate Kalshi edge engine experiments — add to wiki when ready
+- [ ] Consider 1-second data (NQ_OHLCV_1S_2010_2026.parquet) for more precise entry/sweep detection once IS edge confirmed
 
 <!-- END PRESERVED BLOCK -->

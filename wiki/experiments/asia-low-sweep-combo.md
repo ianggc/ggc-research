@@ -76,8 +76,34 @@ cannot overcome the RR deficit. Do not trade this setup as described.
 2. **Fixed R-multiple target** (2R, 3R) instead of Asia high, to decouple reward from Asia range size.
 3. **Re-test displacement filter** with improved stop structure — it has genuine signal.
 
+## H1 Mechanic Test — decisions.md Stop (2026-08-17)
+
+A second test used the stop defined in `decisions.md` (sweep_low − 0.5 pts) with
+target = Asia high, on the clean data files. Results were worse:
+
+| Combo | N | Hit | AvgR | PF | MaxDD |
+|---|---|---|---|---|---|
+| Baseline (no filters) | 1,091 | 21.7% | -0.599 | 0.89 | -5,725 pts |
+| London only | 668 | 18.6% | -0.650 | 1.07 | -2,230 pts |
+| Reclaim ≤30 min (any session) | 820 | 21.3% | -0.606 | 0.93 | -3,860 pts |
+| London + reclaim ≤30 min | 476 | 16.4% | -0.722 | 0.98 | -2,002 pts |
+
+Sensitivity sweep (±25% on reclaim window): PLATEAU (max deviation 5.3%) — uniformly negative.
+
+**IS gate: FAILED.** OOS locked. H1 mechanic (market-determined stop + Asia high target) formally retired.
+See [[../Failed Ideas/ledger]] and `findings.md` rows dated 2026-08-17 (nq_5m_clean).
+
+**Root cause confirmed:** Wider stop (sweep_low − 0.5 pts) increases risk-per-trade without
+improving win rate. The market-determined stop structure is the problem — not the filter choice.
+See [[../lessons#L1]].
+
+## Next Experiment
+
+[[asia-reversal-fixed-stop]] — H2: fixed 10pt stop / 2R target. Same entry, decoupled RR.
+
 ## Source Files
 
-- Script: `C:\Users\carme\asia_low_combo_test.py`
-- Raw findings: `C:\Users\carme\findings.md`
+- Script (H1 filter combos): `C:\Users\carme\asia_low_combo_test.py`
+- Script (H1 mechanic test): `C:\Users\carme\asia_reversal_combo_test.py`
+- Findings: [[../../findings]] (repo root)
 - Failed log: `C:\Users\carme\failed.md`
